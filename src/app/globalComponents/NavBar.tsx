@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 const REGISTER_LINK = {
 	name: "Get Notified",
-	href: "https://tally.so/r/RG2rP4",
+	href: "https://app.sfhacks.io/events/sfhacks-2027",
 };
 
 function NavLink({

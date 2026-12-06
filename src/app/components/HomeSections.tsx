@@ -1,351 +1,449 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+/* eslint-disable @next/next/no-img-element */
+import { useEffect, useRef, useState } from "react";
 
-const team = [
-	{
-		name: "Bahara Mehry",
-		role: "President",
-		image: "/team/bahara.png",
-		position: "50% 28%",
-	},
-	{
-		name: "Abha Deshpande",
-		role: "Vice President",
-		image: "/team/abha.jpg",
-		position: "50% 24%",
-	},
-	{
-		name: "Dev Gohil",
-		role: "Tech Lead",
-		image: "/team/dev.png",
-		position: "50% 45%",
-	},
-	{
-		name: "Serafim Sharkov",
-		role: "Treasurer",
-		image: "/team/serafim.JPG",
-		position: "50% 38%",
-	},
-	{
-		name: "Josue Cruz",
-		role: "Outreach Chair",
-		image: "/team/josue.png",
-		position: "50% 20%",
-	},
+const TEAM = [
+	{ name: "Bahara Mehry", role: "President", photo: "bahara" },
+	{ name: "Abha Deshpande", role: "Vice President", photo: "abha" },
+	{ name: "Dev Gohil", role: "Tech Lead", photo: "dev" },
+	{ name: "Serafim Sharkov", role: "Treasurer", photo: "serafim" },
+	{ name: "Josue Cruz", role: "Outreach Chair", photo: "josue" },
+	{ name: "Rob Brumm", role: "Marketing Co-Lead", photo: "rob" },
+	{ name: "Pulkit Burger Singh", role: "Marketing Co-Lead", photo: "bahara" },
+	{ name: "Lani Aiko", role: "Design Lead", photo: "lani" },
 ];
 
-const sponsorTiers = [
+type Logo = { name: string; file: string; w: number };
+
+const SPONSOR_ROWS: { layout: "spread" | "center"; logos: Logo[] }[] = [
 	{
-		name: "Title partners",
-		cardWidth: 300,
+		layout: "spread",
 		logos: [
-			["Meta", "meta-normalized.png"],
-			["JFF Ventures", "jff-ventures-normalized.png"],
-			["Actian", "actian-normalized.png"],
-			["IBM", "ibm-normalized.png"],
+			{ name: "Meta", file: "meta", w: 263 },
+			{ name: "JFF Ventures", file: "jff-ventures", w: 293 },
+			{ name: "Actian", file: "actian", w: 392 },
+			{ name: "IBM", file: "ibm", w: 183 },
 		],
 	},
 	{
-		name: "Platinum partners",
-		cardWidth: 280,
+		layout: "center",
 		logos: [
-			["Gilead", "gilead-normalized.png"],
-			["Fastly", "fastly-normalized.png"],
+			{ name: "Gilead", file: "gilead", w: 207 },
+			{ name: "Fastly", file: "fastly", w: 141 },
 		],
 	},
 	{
-		name: "Gold partners",
-		cardWidth: 230,
+		layout: "spread",
 		logos: [
-			["BrowserBase", "browserbase-normalized.png"],
-			["CodePath", "codepath-normalized.png"],
-			["Inductive Automation", "inductive-automation-normalized.png"],
-			["MedSender", "medsender-normalized.png"],
-			["TensorStax", "tensorstax-normalized.png"],
+			{ name: "TensorStax", file: "tensorstax", w: 54 },
+			{ name: "MedSender", file: "medsender", w: 177 },
+			{ name: "Inductive Automation", file: "inductive-automation", w: 182 },
+			{ name: "CodePath", file: "codepath", w: 69 },
+			{ name: "Browserbase", file: "browserbase", w: 155 },
 		],
 	},
 	{
-		name: "Community partners",
-		cardWidth: 185,
+		layout: "spread",
 		logos: [
-			["Backboard", "backboard-normalized.png"],
-			["Upstreman", "upstreman-normalized.png"],
-			["OpenMind", "openmind-normalized.png"],
-			["Shipyard", "shipyard-normalized.png"],
-			["Arena Club", "arena-club-normalized.png"],
-			["Broxi", "broxi-ai-normalized.png"],
-			["Stand Out Stickers", "standout-stickers-normalized.png"],
-			["Dead Eye Coffee", "dead-eye-coffee-normalized.png"],
-			["MLT", "mlt-normalized.png"],
-			["ACM", "acm-normalized.png"],
-			["SF State CoSE", "sf-state-cose-normalized.png"],
+			{ name: "Upstreman", file: "upstreman", w: 51 },
+			{ name: "Stand Out Stickers", file: "standout-stickers", w: 87 },
+			{ name: "Shipyard", file: "shipyard", w: 52 },
+			{
+				name: "SF State College of Science & Engineering",
+				file: "sf-state-cose",
+				w: 125,
+			},
+			{ name: "OpenMind", file: "openmind", w: 130 },
+			{ name: "MLT", file: "mlt", w: 75 },
+			{ name: "Dead Eye Coffee", file: "dead-eye-coffee", w: 92 },
+		],
+	},
+	{
+		layout: "center",
+		logos: [
+			{ name: "Broxi AI", file: "broxi-ai", w: 52 },
+			{ name: "Arena Club", file: "arena-club", w: 58 },
+			{ name: "ACM", file: "acm", w: 51 },
+			{ name: "Backboard", file: "backboard", w: 132 },
 		],
 	},
 ];
 
-const faqs = [
+const FAQS: [string, string][] = [
 	[
 		"What is a hackathon?",
 		"A hackathon is a time-bound build sprint. At SF Hacks, you'll have about 36 hours to form a team, dream up a project, and build it from scratch before presenting it to our judges.",
 	],
 	[
-		"I have no prior hacking experience — can I still participate?",
-		"Absolutely. SF Hacks is beginner-friendly, and many of our hackers are first-timers. Mentors, beginner workshops, and starter resources will help you ship your first project.",
+		"When is SF Hacks 2027?",
+		"SF Hacks 2027 runs February 19–21, 2027 at San Francisco State University, 1600 Holloway Avenue.",
 	],
 	[
-		"Who can attend, and do I have to know how to code?",
-		"All students are welcome, from high school through university. Designers, writers, product thinkers, and first-time coders all have a place on a team.",
+		"Can I participate with no prior hacking experience?",
+		"Absolutely. SF Hacks is beginner-friendly, and plenty of our hackers are first-timers. Mentors, workshops, and starter resources will help you ship your first project.",
+	],
+	[
+		"Who can attend, and do I need to know how to code?",
+		"All students are welcome. Designers, writers, product thinkers, and first-time coders all have a place on a team.",
 	],
 	[
 		"Are there travel reimbursements?",
-		"We are not offering travel reimbursements this year. We know travel can be a barrier, so we recommend carpooling with other attendees or connecting on our Discord to coordinate rides.",
+		"We aren't offering travel reimbursements this year. Our Discord is a great place to coordinate carpools with other hackers.",
 	],
 	[
 		"Do I work by myself or with teams?",
-		"Either works. You can go solo or team up with as many as four people. If you arrive without a team, we'll help you find one at kickoff.",
+		"Either works. Go solo or team up with up to four people. If you arrive without a team, we'll help you find one at kickoff.",
 	],
 	[
 		"Who will I meet at the event?",
-		"You'll meet student hackers, industry mentors, sponsor representatives, judges, and the SF Hacks organizing team — plenty of people to learn from and build with.",
+		"Student hackers, industry mentors, sponsor representatives, judges, and the SF Hacks organizing team.",
 	],
 	[
 		"Is there a theme for the project?",
-		"There's no required theme. Build whatever excites you, or choose one of our optional tracks and sponsor challenges for extra direction and prizes.",
+		"There's no required theme. Build whatever excites you, or pick one of our optional tracks and sponsor challenges for extra direction and prizes.",
 	],
 	[
 		"How do I prepare?",
-		"Bring your laptop, charger, student ID, and any hardware you want to use. Get some rest, join the Discord early, and show up curious.",
+		"Bring a laptop, charger, and any hardware you want to hack on. Join our Discord to meet teammates and brainstorm ideas before the weekend.",
 	],
 	[
 		"Is there a code of conduct?",
-		"Yes. SF Hacks follows the MLH Code of Conduct, and every attendee, mentor, judge, and sponsor is expected to help keep the event welcoming.",
+		"Yes. All attendees must follow the MLH Code of Conduct so the event stays safe and welcoming for everyone.",
 	],
 	[
 		"Where can I contact you?",
-		"Reach us in our Discord, message @sf.hacks on Instagram, or email sfhacksteam@gmail.com.",
+		"Email us at sfhacksteam@gmail.com or ask in our Discord. We're happy to help.",
 	],
 ];
 
-function SectionHeader({
-	eyebrow,
-	title,
-	copy,
+const STATS = [
+	{ value: 400, pad: 0, suffix: "+", label: "Student Builders" },
+	{ value: 36, pad: 3, suffix: "", label: "Hours To Create" },
+	{ value: 1, pad: 3, suffix: "", label: "Amazing Weekend" },
+];
+
+function useReveal() {
+	useEffect(() => {
+		const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+		const io = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((e) => {
+					if (e.isIntersecting) {
+						e.target.classList.add("is-in");
+						io.unobserve(e.target);
+					}
+				});
+			},
+			{ threshold: 0.15 }
+		);
+		els.forEach((el) => io.observe(el));
+		return () => io.disconnect();
+	}, []);
+}
+
+function CountUp({
+	value,
+	pad,
+	suffix,
 }: {
-	eyebrow: string;
-	title: string;
-	copy: string;
+	value: number;
+	pad: number;
+	suffix: string;
 }) {
+	const ref = useRef<HTMLSpanElement>(null);
+	const [n, setN] = useState(0);
+	useEffect(() => {
+		const el = ref.current;
+		if (!el) return;
+		const io = new IntersectionObserver(([e]) => {
+			if (!e.isIntersecting) return;
+			io.disconnect();
+			const start = performance.now();
+			const dur = 900;
+			const tick = (t: number) => {
+				const p = Math.min(1, (t - start) / dur);
+				setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
+				if (p < 1) requestAnimationFrame(tick);
+			};
+			requestAnimationFrame(tick);
+		});
+		io.observe(el);
+		return () => io.disconnect();
+	}, [value]);
 	return (
-		<header className="sf-section-heading">
-			<p className="sf-section-heading__eyebrow">{eyebrow}</p>
-			<h2>{title}</h2>
-			<p className="sf-section-heading__copy">{copy}</p>
-		</header>
+		<span ref={ref}>
+			{String(n).padStart(pad, "0")}
+			{suffix}
+		</span>
 	);
 }
 
 export default function HomeSections() {
-	const [openFaq, setOpenFaq] = useState<number | null>(0);
+	const [active, setActive] = useState(0);
+	const [openFaq, setOpenFaq] = useState<number | null>(null);
+	const photoRef = useRef<HTMLDivElement>(null);
+	useReveal();
+
+	useEffect(() => {
+		const el = photoRef.current;
+		if (!el) return;
+		el.classList.remove("is-switching");
+		void el.offsetWidth;
+		el.classList.add("is-switching");
+	}, [active]);
 
 	return (
-		<>
+		<div className="h27-over">
 			<section
 				id="about"
-				className="sf-page-section sf-about-section"
-				aria-labelledby="about-title"
+				className="h27-about"
 			>
-				<div className="sf-section-shell">
-					<div className="sf-about-intro">
-						<div>
-							<p className="sf-section-heading__eyebrow">Who we are</p>
-							<h2 id="about-title">
-								Built by students,
-								<br />
-								for students.
-							</h2>
-							<p className="sf-about-intro__copy">
-								SF Hacks is San Francisco State University&apos;s flagship
-								hackathon: a foggy weekend where curious people turn bold ideas
-								into real projects.
-							</p>
+				<img
+					className="h27-corner h27-corner--tl"
+					src="/figma/corner-black.svg"
+					alt=""
+				/>
+				<img
+					className="h27-corner h27-corner--tr"
+					src="/figma/corner-black.svg"
+					alt=""
+				/>
+				<p
+					className="h27-eyebrow"
+					data-reveal
+				>
+					BUILT BY STUDENTS, FOR STUDENTS
+				</p>
+				<p
+					className="h27-about__body"
+					data-reveal
+				>
+					SF Hacks is San Francisco State University&rsquo;s flagship hackathon:
+					A foggy weekend where curious people turn bold ideas into real
+					projects.
+				</p>
+				<div
+					className="h27-stats"
+					data-reveal
+				>
+					{STATS.map((s) => (
+						<div
+							key={s.label}
+							className="h27-stat"
+						>
+							<strong>
+								<CountUp
+									value={s.value}
+									pad={s.pad}
+									suffix={s.suffix}
+								/>
+							</strong>
+							<span>{s.label}</span>
 						</div>
-						<figure className="sf-about-photo">
-							<Image
-								src="/team/sfhacks_team.jpg"
-								alt="The SF Hacks organizing team together on campus"
-								fill
-								sizes="(max-width: 800px) 100vw, 50vw"
-							/>
-							<figcaption>Community first. Always.</figcaption>
-						</figure>
-					</div>
+					))}
+				</div>
+			</section>
 
-					<div
-						className="sf-stats"
-						aria-label="SF Hacks at a glance"
+			<div className="h27-photo">
+				<img
+					src="/figma/lance.jpg"
+					alt="Hackers gathered around laptops at SF Hacks"
+				/>
+			</div>
+
+			<section
+				className="h27-team"
+				aria-labelledby="team-heading"
+			>
+				<div className="h27-team__list">
+					<h2
+						id="team-heading"
+						className="h27-h1 h27-h1--light"
+						data-reveal
 					>
-						<div>
-							<strong>400+</strong>
-							<span>student builders</span>
-						</div>
-						<div>
-							<strong>36</strong>
-							<span>hours to create</span>
-						</div>
-						<div>
-							<strong>1</strong>
-							<span>unforgettable weekend</span>
-						</div>
-					</div>
-
-					<div className="sf-team-heading">
-						<p className="sf-section-heading__eyebrow">Meet the team</p>
-						<h3>The people behind SF Hacks</h3>
-					</div>
-					<div className="sf-team-grid">
-						{team.map((member) => (
-							<article
-								className="sf-team-card"
-								key={member.name}
+						Meet the Team
+					</h2>
+					<ul data-reveal>
+						{TEAM.map((m, i) => (
+							<li
+								key={m.name}
+								className={i === active ? "is-active" : undefined}
+								onMouseEnter={() => setActive(i)}
+								onFocus={() => setActive(i)}
+								tabIndex={0}
 							>
-								<div className="sf-team-card__image">
-									<Image
-										src={member.image}
-										alt={member.name}
-										fill
-										sizes="(max-width: 640px) 50vw, 16vw"
-										style={{ objectPosition: member.position }}
+								<span className="h27-team__name">{m.name}</span>
+								<span className="h27-team__role">{m.role}</span>
+							</li>
+						))}
+					</ul>
+					<ul
+						className="h27-team__cards"
+						data-reveal
+					>
+						{TEAM.map((m) => (
+							<li key={m.name}>
+								<div className="h27-team__card-img">
+									<img
+										src={`/figma/team/${m.photo}.png`}
+										alt={`${m.name}, ${m.role}`}
+										loading="lazy"
 									/>
 								</div>
-								<h4>{member.name}</h4>
-								<p>{member.role}</p>
-							</article>
+								<span className="h27-team__name">{m.name}</span>
+								<span className="h27-team__role">{m.role}</span>
+							</li>
 						))}
-					</div>
+					</ul>
+				</div>
+				<div
+					ref={photoRef}
+					className="h27-team__photo"
+					data-reveal
+				>
+					<img
+						className="h27-corner h27-corner--photo-tr"
+						src="/figma/corner-white.svg"
+						alt=""
+					/>
+					<img
+						className="h27-corner h27-corner--photo-bl"
+						src="/figma/corner-white.svg"
+						alt=""
+					/>
+					{TEAM.map((m, i) => (
+						<img
+							key={m.name}
+							className={`h27-team__img${i === active ? " is-active" : ""}`}
+							src={`/figma/team/${m.photo}.png`}
+							alt={i === active ? `${m.name}, ${m.role}` : ""}
+						/>
+					))}
 				</div>
 			</section>
 
 			<section
 				id="sponsors"
-				className="sf-page-section sf-sponsors-section"
-				aria-labelledby="sponsors-title"
+				className="h27-sponsors"
 			>
-				<div className="sf-section-shell">
-					<SectionHeader
-						eyebrow="In good company"
-						title="Past sponsors"
-						copy="The companies and communities that helped our hackers think bigger, build faster, and bring their ideas to life."
-					/>
-					<div className="sf-sponsor-wall">
-						{sponsorTiers.map((tier) => (
-							<div
-								className="sf-sponsor-tier"
-								key={tier.name}
-							>
-								<div className="sf-sponsor-tier__logos">
-									{tier.logos.map(([name, file]) => (
-										<div
-											className="sf-sponsor-card"
-											key={name}
-											style={{
-												flexBasis: tier.cardWidth,
-												maxWidth: tier.cardWidth,
-											}}
-										>
-											<Image
-												src={`/sponsor-logos/updated_logos_spons/${file}`}
-												alt={name}
-												width={tier.cardWidth}
-												height={Math.round((tier.cardWidth * 7) / 16)}
-												unoptimized
-											/>
-										</div>
-									))}
-								</div>
-							</div>
-						))}
-					</div>
-					<div className="sf-sponsor-cta">
-						<div>
-							<p className="sf-section-heading__eyebrow">Become a sponsor</p>
-							<h3>
-								Put your brand in front of the Bay Area&apos;s next generation
-								of builders.
-							</h3>
+				<h2
+					className="h27-h1"
+					data-reveal
+				>
+					Past Sponsors
+				</h2>
+				<div className="h27-sponsors__grid">
+					{SPONSOR_ROWS.map((row, r) => (
+						<div
+							key={r}
+							className={`h27-sponsors__row h27-sponsors__row--${row.layout}${r === 3 ? " h27-sponsors__row--joined" : ""}`}
+							data-reveal
+						>
+							{row.logos.map((l) => (
+								<img
+									key={l.file}
+									src={`/figma/sponsors/${l.file}.png`}
+									alt={l.name}
+									style={{ "--w": l.w } as React.CSSProperties}
+								/>
+							))}
 						</div>
-						<a href="mailto:sfhacksteam@gmail.com">
-							Partner with us <span aria-hidden="true">→</span>
-						</a>
-					</div>
+					))}
+				</div>
+				<div
+					className="h27-become"
+					data-reveal
+				>
+					<h3 className="h27-h1">Become a Sponsor</h3>
+					<p>
+						Put your brand in front of the Bay Area&rsquo;s next <br />
+						generation of builders.
+					</p>
+					<a
+						className="h27-btn h27-btn--outline-black"
+						href="mailto:sfhacksteam@gmail.com?subject=Sponsoring%20SF%20Hacks%202027"
+					>
+						Get In Contact
+					</a>
 				</div>
 			</section>
 
 			<section
 				id="faqs"
-				className="sf-page-section sf-faq-section"
-				aria-labelledby="faqs-title"
+				className="h27-faq"
 			>
-				<div className="sf-section-shell sf-faq-shell">
-					<SectionHeader
-						eyebrow="Need to know"
-						title="Frequently asked questions"
-						copy="Everything you need to know before the weekend begins — and a few things you didn't know you needed."
-					/>
-					<div className="sf-faq-list">
-						{faqs.map(([question, answer], index) => {
-							const isOpen = openFaq === index;
-							return (
-								<div
-									className="sf-faq-item"
-									key={question}
-								>
+				<div className="h27-faq__table">
+					<div className="h27-faq__row h27-faq__row--head">
+						<span className="h27-faq__num">?</span>
+						<h2 className="h27-h1 h27-h1--light">FAQ</h2>
+					</div>
+					{FAQS.map(([q, a], i) => {
+						const open = openFaq === i;
+						return (
+							<div
+								key={q}
+								className={`h27-faq__row${open ? " is-open" : ""}`}
+							>
+								<span className="h27-faq__num">
+									{String(i + 1).padStart(2, "0")}
+								</span>
+								<div>
 									<button
 										type="button"
-										aria-expanded={isOpen}
-										aria-controls={`faq-answer-${index}`}
-										onClick={() => setOpenFaq(isOpen ? null : index)}
+										aria-expanded={open}
+										onClick={() => setOpenFaq(open ? null : i)}
 									>
-										<span className="sf-faq-item__number">
-											{String(index + 1).padStart(2, "0")}
-										</span>
-										<span className="sf-faq-item__question">{question}</span>
-										<span
-											className={`sf-faq-item__icon${isOpen ? " is-open" : ""}`}
-											aria-hidden="true"
-										>
-											+
-										</span>
+										{q} {open ? "▲" : "▼"}
 									</button>
-									<div
-										id={`faq-answer-${index}`}
-										className={`sf-faq-item__answer${isOpen ? " is-open" : ""}`}
-									>
-										<p>{answer}</p>
-									</div>
+									{open && <p className="h27-faq__answer">{a}</p>}
 								</div>
-							);
-						})}
-					</div>
-					<div className="sf-question-cta">
-						<div>
-							<h3>Still have questions?</h3>
-							<p>Our organizers are happy to help.</p>
-						</div>
-						<div>
-							<a
-								href="https://discord.gg/P5PsDR6G7W"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Ask on Discord
-							</a>
-							<a href="mailto:sfhacksteam@gmail.com">Email us</a>
-						</div>
-					</div>
+							</div>
+						);
+					})}
+				</div>
+				<div
+					className="h27-kitty"
+					aria-hidden="true"
+				>
+					<img
+						className="h27-kitty__q"
+						src="/figma/kitty-q.png"
+						alt=""
+					/>
+					<img
+						className="h27-kitty__cat"
+						src="/figma/kitty.png"
+						alt=""
+					/>
 				</div>
 			</section>
-		</>
+
+			<section className="h27-ask">
+				<div data-reveal>
+					<h2 className="h27-h1 h27-h1--light">Still have questions?</h2>
+					<p>We&rsquo;re happy to help.</p>
+				</div>
+				<div
+					className="h27-ask__btns"
+					data-reveal
+				>
+					<a
+						className="h27-btn h27-btn--solid-white"
+						href="https://discord.gg/P5PsDR6G7W"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Ask On Discord
+					</a>
+					<a
+						className="h27-btn h27-btn--outline-white"
+						href="mailto:sfhacksteam@gmail.com"
+					>
+						Email Us
+					</a>
+				</div>
+			</section>
+		</div>
 	);
 }

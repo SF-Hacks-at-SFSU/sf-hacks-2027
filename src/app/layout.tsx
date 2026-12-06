@@ -65,7 +65,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				/>
 				{/* eslint-disable-next-line @next/next/no-page-custom-font */}
 				<link
-					href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600;700&display=swap"
+					href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500;600&display=swap"
+					rel="stylesheet"
+				/>
+				<link
+					href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap"
 					rel="stylesheet"
 				/>
 			</head>
