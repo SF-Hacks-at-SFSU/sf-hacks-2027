@@ -10,7 +10,6 @@ const TEAM = [
 	{ name: "Serafim Sharkov", role: "Treasurer", photo: "serafim" },
 	{ name: "Josue Cruz", role: "Outreach Chair", photo: "josue" },
 	{ name: "Rob Brumm", role: "Marketing Co-Lead", photo: "rob" },
-	{ name: "Pulkit Burger Singh", role: "Marketing Co-Lead", photo: "bahara" },
 	{ name: "Lani Aiko", role: "Design Lead", photo: "lani" },
 ];
 
