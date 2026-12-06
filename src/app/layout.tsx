@@ -6,7 +6,7 @@ import ConditionalNavbar from "./globalComponents/ConditionalNavbar";
 import { Analytics } from "@vercel/analytics/next";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const socialPreview = "https://www.sfhacks.io/logo-horizontal.png?v=2027";
+const socialPreview = "https://www.sfhacks.io/og-2027.png";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://www.sfhacks.io"),
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 		images: [
 			{
 				url: socialPreview,
-				width: 6279,
-				height: 1718,
+				width: 1200,
+				height: 630,
 				alt: "SF Hacks logo",
 			},
 		],
