@@ -67,7 +67,7 @@ function DesktopLinks() {
 						className="flex items-center"
 					>
 						<Image
-							src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/img/logo.svg`}
+							src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.png`}
 							alt="SF Hacks logo"
 							width={36}
 							height={36}
@@ -158,7 +158,7 @@ function MobileNav({
             "
 					>
 						<Image
-							src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/img/logo.svg`}
+							src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.png`}
 							alt="SF Hacks logo"
 							width={28}
 							height={28}

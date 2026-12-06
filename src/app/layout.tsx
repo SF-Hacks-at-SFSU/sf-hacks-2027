@@ -40,12 +40,12 @@ export const metadata: Metadata = {
 		images: [socialPreview],
 	},
 	icons: {
-		icon: `${basePath}/favicon.ico`,
-		shortcut: `${basePath}/favicon.ico`,
-		apple: `${basePath}/icon.png`,
+		icon: `${basePath}/favicon.ico?v=2027`,
+		shortcut: `${basePath}/favicon.ico?v=2027`,
+		apple: `${basePath}/icon.png?v=2027`,
 		other: {
 			rel: `${basePath}apple-touch-icon-precomposed`,
-			url: `${basePath}/icon.png`,
+			url: `${basePath}/icon.png?v=2027`,
 		},
 	},
 };
