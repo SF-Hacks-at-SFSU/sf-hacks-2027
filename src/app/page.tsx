@@ -97,7 +97,7 @@ export default function Home() {
 					<span>SF Hacks 2027: February 19–21</span>
 					<span className="h27-banner__bar">|</span>
 					<a href="mailto:sfhacksteam@gmail.com?subject=Sponsoring%20SF%20Hacks%202027">
-						Become A Sponsor
+						Become a Sponsor
 					</a>
 				</div>
 

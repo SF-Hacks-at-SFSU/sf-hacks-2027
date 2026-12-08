@@ -126,8 +126,7 @@
 
 .h27-banner a {
 	color: var(--black);
-	text-decoration: underline;
-	text-underline-offset: 0.18em;
+	text-decoration: none;
 }
 
 /* ── Hero ── */
@@ -739,9 +738,7 @@
 	font-weight: 600;
 	font-size: calc(34 * var(--u));
 	color: var(--black);
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 0.18em;
+	text-decoration: none;
 }
 
 .h27-footer__top:hover {
