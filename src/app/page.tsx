@@ -119,6 +119,13 @@ export default function Home() {
 						>
 							▶ APPLY NOW
 						</a>
+						<a
+							href="https://tally.so/r/LD7obv"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							▶ APPLY AS JUDGE
+						</a>
 						<button
 							type="button"
 							onClick={() => setTrailerOpen(true)}
