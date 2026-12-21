@@ -120,7 +120,7 @@ export default function Home() {
 							▶ APPLY NOW
 						</a>
 						<a
-							href="https://tally.so/r/LD7obv"
+							href="https://app.sfhacks.io/events/sfhacks-2027/judge"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
